@@ -6,21 +6,21 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
-{
-    Schema::create('payments', function (Blueprint $t) {
-        $t->id();
-        $t->foreignId('laundry_order_id')->constrained('laundry_orders')->cascadeOnDelete();
-        $t->unsignedInteger('jumlah_bayar');
-        $t->string('metode_pembayaran')->default('Tunai');
-        $t->string('status_pembayaran')->default('Menunggu');
-        $t->date('tanggal_pembayaran')->nullable();
-        $t->timestamps();
-    });
-}
-public function down(): void { Schema::dropIfExists('payments');
- }
+    {
+        Schema::create('payments', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('laundry_order_id')->constrained('laundry_orders')->cascadeOnDelete();
+            $table->unsignedInteger('jumlah_bayar');
+            $table->string('metode_pembayaran')->default('Tunai');
+            $table->string('status_pembayaran')->default('Menunggu');
+            $table->date('tanggal_pembayaran')->nullable();
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('payments');
+    }
 };

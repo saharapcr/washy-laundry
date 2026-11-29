@@ -17,7 +17,18 @@ class LaundryOrder extends Model
         'jadwal_jemput' => 'datetime',
     ];
 
-    public function user() { return $this->belongsTo(User::class); }
-    public function detail() { return $this->hasOne(OrderDetail::class, 'laundry_order_id'); }
-    public function pembayaran() { return $this->hasOne(Payment::class, 'laundry_order_id'); }
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function detail()
+    {
+        return $this->hasOne(OrderDetail::class, 'laundry_order_id');
+    }
+
+    public function pembayaran()
+    {
+        return $this->hasOne(Payment::class, 'laundry_order_id');
+    }
 }

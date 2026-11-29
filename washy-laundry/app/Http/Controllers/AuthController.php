@@ -14,19 +14,22 @@ class AuthController extends Controller
         return view('auth.login');
     }
 
-    public function login(Request $r)
+    public function login(Request $request)
     {
-        $cred = $r->validate([
+        $credentials = $request->validate([
             'email' => 'required|email',
             'password' => 'required',
         ]);
 
-        if (Auth::attempt($cred)) {
-            $r->session()->regenerate();
-            return redirect('/');
+        if (! Auth::attempt($credentials)) {
+            return back()
+                ->withErrors(['email' => 'Email atau password salah.'])
+                ->onlyInput('email');
         }
 
-        return back()->withErrors(['email' => 'Email atau password salah.'])->onlyInput('email');
+        $request->session()->regenerate();
+
+        return redirect()->route($this->halamanAwal());
     }
 
     public function showRegister()
@@ -34,9 +37,9 @@ class AuthController extends Controller
         return view('auth.register');
     }
 
-    public function register(Request $r)
+    public function register(Request $request)
     {
-        $d = $r->validate([
+        $data = $request->validate([
             'name' => 'required|string|max:100',
             'email' => 'required|email|unique:users',
             'password' => 'required|min:6|confirmed',
@@ -44,20 +47,26 @@ class AuthController extends Controller
             'alamat' => 'nullable|string',
         ]);
 
-        $d['password'] = Hash::make($d['password']);
-        $d['role'] = 'pelanggan';
+        $data['password'] = Hash::make($data['password']);
+        $data['role'] = 'pelanggan';
 
-        Auth::login(User::create($d));
+        Auth::login(User::create($data));
+        $request->session()->regenerate();
 
-        return redirect('/');
+        return redirect()->route('beranda');
     }
 
-    public function logout(Request $r)
+    public function logout(Request $request)
     {
         Auth::logout();
-        $r->session()->invalidate();
-        $r->session()->regenerateToken();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
 
         return redirect()->route('login');
+    }
+
+    private function halamanAwal(): string
+    {
+        return Auth::user()->role === 'admin' ? 'admin.dashboard' : 'beranda';
     }
 }

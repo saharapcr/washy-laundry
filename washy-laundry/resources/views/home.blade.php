@@ -147,8 +147,12 @@
     <nav>
         <a href="/">Home</a>
         <a href="#layanan">Layanan</a>
-        <a href="{{ route('login') }}">Login</a>
-        <a href="{{ route('register') }}">Register</a>
+        @auth
+            <a href="{{ auth()->user()->role === 'admin' ? route('admin.dashboard') : route('beranda') }}">Dashboard</a>
+        @else
+            <a href="{{ route('login') }}">Login</a>
+            <a href="{{ route('register') }}">Register</a>
+        @endauth
     </nav>
 </header>
 
@@ -164,13 +168,19 @@
         </p>
 
         <div class="buttons">
-            <a href="{{ route('login') }}" class="login">
-                Mulai Sekarang
-            </a>
+            @auth
+                <a href="{{ auth()->user()->role === 'admin' ? route('admin.dashboard') : route('beranda') }}" class="login">
+                    Buka Dashboard
+                </a>
+            @else
+                <a href="{{ route('login') }}" class="login">
+                    Mulai Sekarang
+                </a>
 
-            <a href="{{ route('register') }}" class="register">
-                Daftar Akun
-            </a>
+                <a href="{{ route('register') }}" class="register">
+                    Daftar Akun
+                </a>
+            @endauth
         </div>
     </div>
 

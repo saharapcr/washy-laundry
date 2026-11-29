@@ -2,7 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\{Service, LaundryOrder};
+use App\Models\LaundryOrder;
+use App\Models\Service;
 use Illuminate\Http\Request;
 
 class ServiceController extends Controller
@@ -15,23 +16,25 @@ class ServiceController extends Controller
         ]);
     }
 
-    public function store(Request $r)
+    public function store(Request $request)
     {
-        Service::create($r->validate([
+        Service::create($request->validate([
             'nama_layanan' => 'required|string|max:100',
             'harga_perkg' => 'required|integer|min:0',
             'durasi_hari' => 'required|integer|min:1',
         ]));
+
         return back()->with('ok', 'Layanan ditambahkan.');
     }
 
-    public function update(Request $r, Service $layanan)
+    public function update(Request $request, Service $layanan)
     {
-        $layanan->update($r->validate([
+        $layanan->update($request->validate([
             'nama_layanan' => 'required|string|max:100',
             'harga_perkg' => 'required|integer|min:0',
             'status_layanan' => 'required|boolean',
         ]));
+
         return back()->with('ok', 'Layanan diperbarui.');
     }
 }

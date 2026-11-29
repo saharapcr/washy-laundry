@@ -9,20 +9,16 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            $table->string('role')->default('customer');
-            $table->string('phone')->nullable();
-            $table->text('address')->nullable();
+            $table->string('role')->default('pelanggan');
+            $table->string('no_telepon')->nullable();
+            $table->text('alamat')->nullable();
         });
     }
 
     public function down(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            $table->dropColumn([
-                'role',
-                'phone',
-                'address'
-            ]);
+            $table->dropColumn(['role', 'no_telepon', 'alamat']);
         });
     }
 };

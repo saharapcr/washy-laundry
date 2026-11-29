@@ -8,16 +8,19 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('services', function (Blueprint $t) {
-            $t->id();
-            $t->string('nama_layanan');
-            $t->text('deskripsi')->nullable();
-            $t->unsignedInteger('harga_perkg');
-            $t->unsignedTinyInteger('durasi_hari')->default(2);
-            $t->boolean('status_layanan')->default(true);
-            $t->timestamps();
+        Schema::create('services', function (Blueprint $table) {
+            $table->id();
+            $table->string('nama_layanan');
+            $table->text('deskripsi')->nullable();
+            $table->unsignedInteger('harga_perkg');
+            $table->unsignedTinyInteger('durasi_hari')->default(2);
+            $table->boolean('status_layanan')->default(true);
+            $table->timestamps();
         });
     }
+
     public function down(): void
-    {Schema::dropIfExists('services');}
+    {
+        Schema::dropIfExists('services');
+    }
 };

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\RoleMiddleware;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -12,7 +13,15 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // Alias middleware untuk pembatas hak akses: role:admin / role:pelanggan
+        $middleware->alias([
+            'role' => RoleMiddleware::class,
+        ]);
+
+        // Pengguna yang sudah login tidak boleh membuka /login lagi
+        $middleware->redirectUsersTo(fn () => auth()->user()?->role === 'admin'
+            ? route('admin.dashboard')
+            : route('beranda'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
