@@ -67,6 +67,6 @@ class AuthController extends Controller
 
     private function halamanAwal(): string
     {
-        return Auth::user()->role === 'admin' ? 'admin.dashboard' : 'branda';
+        return Auth::user()->role === 'admin' ? 'admin.dashboard' : 'beranda';
     }
 }
