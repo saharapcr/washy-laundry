@@ -25,7 +25,7 @@ class AdminController extends Controller
     {
         return view('admin.dashboard', [
             'hariIni' => LaundryOrder::whereDate('tanggal_pesanan', today())->count(),
-            'diproses' => $this->hitung('Sedang dicuc'),
+            'diproses' => $this->hitung('Sedang dicuci'),
             'selesai' => $this->hitung('Selesai'),
             'pelanggan' => User::where('role', 'pelanggan')->count(),
             'terbaru' => $this->terbaru(),

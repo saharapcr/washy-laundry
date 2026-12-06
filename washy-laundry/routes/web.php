@@ -51,5 +51,5 @@ Route::middleware(['auth', 'role:admin'])
         Route::get('/pembayaran', [AdminController::class, 'pembayaran'])->name('pembayaran');
         Route::put('/pembayaran/{pembayaran}', [AdminController::class, 'konfirmasi'])->name('pembayaran.konfirmasi');
 
-        Route::get('/pelanggan', [AdminController::class, 'pelanggan'])->name('pelanggan');
+        Route::get('/pelanggan', [AdminController::class, 'pelanggan'])->name('pelangan');
     });
