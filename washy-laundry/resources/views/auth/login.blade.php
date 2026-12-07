@@ -9,7 +9,7 @@
 <body class="bg-[#f1f9f3] min-h-screen flex items-center justify-center p-4">
     <form method="POST" action="{{ route('login') }}" class="bg-white p-8 rounded-3xl shadow w-full max-w-sm space-y-4">
         @csrf
-        <h1 class="text-2xl font-bold text-slate-800">Washy Laundry 🧺</h1>
+        <h1 class="text-2xl font-bold text-slate-800">Washy Laundry </h1>
         <p class="text-sm text-gray-400">Masuk untuk melanjutkan.</p>
         @error('email') <p class="text-sm text-red-500">{{ $message }}</p> @enderror
         <input name="email" type="email" value="{{ old('email') }}" placeholder="Email" class="w-full border rounded-xl px-3 py-2" required>
